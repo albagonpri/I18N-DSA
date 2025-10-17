@@ -1,3 +1,5 @@
+import java.util.ResourceBundle;
+import java.util.MissingResourceException;
 import java.util.logging.Logger;
 
 public class I18NManager {
@@ -16,11 +18,17 @@ public class I18NManager {
     }
 
     public String getText(String language, String key) {
-        logger.info("language: " + language + " key: " + key);
-        System.out.println("language: " + language + " key: " + key);
-        return key;
+        logger.info("language:" + language + " key:" + key);
+        try {
+            ResourceBundle bundle = ResourceBundle.getBundle(language);
+            return bundle.getString(key);
+        } catch (MissingResourceException e) {
+            throw e;
+        }
     }
+
     public void clear() {
         manager = null;
     }
 }
+
